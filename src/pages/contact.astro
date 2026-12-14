@@ -13,9 +13,7 @@ const description =
   <main class="page-main">
     <section class="section section--sm page-hero">
       <div class="container">
-        <span class="eyebrow">Contact</span>
         <h1 class="section-title">Let’s create something <em>meaningful</em>.</h1>
-        <div class="divider"></div>
         <p class="section-body">
           Reach out for bookings, commissions, retreat partnerships, and media requests.
         </p>
@@ -25,24 +23,43 @@ const description =
     <section class="section page-section">
       <div class="container contact-grid">
         <div class="contact-form-col">
-          <iframe
-            src="https://links.seegodesign.com/widget/form/eVfODdwvrOgTCpFvpUoD"
-            style="width:100%;height:460px;border:none;border-radius:4px"
-            id="inline-eVfODdwvrOgTCpFvpUoD"
-            data-layout="{'id':'INLINE'}"
-            data-trigger-type="alwaysShow"
-            data-trigger-value=""
-            data-activation-type="alwaysActivated"
-            data-activation-value=""
-            data-deactivation-type="neverDeactivate"
-            data-deactivation-value=""
-            data-form-name="Contact Us"
-            data-height="460"
-            data-layout-iframe-id="inline-eVfODdwvrOgTCpFvpUoD"
-            data-form-id="eVfODdwvrOgTCpFvpUoD"
-            title="Contact Us"
-          ></iframe>
-          <script src="https://links.seegodesign.com/js/form_embed.js"></script>
+          <form
+            class="contact-form"
+            method="POST"
+            action="https://forms.seegodesign.com/f/fm_2J3reYR6U7lEaHI3"
+            data-astro-reload
+          >
+            <input id="contact-name" name="name" autocomplete="name" placeholder="Name" aria-label="Name" required />
+
+            <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="Email" aria-label="Email" required />
+
+            <textarea id="contact-message" name="message" rows="6" placeholder="Message" aria-label="Message" required></textarea>
+
+            <input
+              class="contact-honeypot"
+              name="_cf_honeypot"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            />
+            <div
+              class="cf-turnstile"
+              data-sitekey="0x4AAAAAAGuvcToXmK4QffZA"
+              data-action="form_submit"
+              data-cdata="fm_2J3reYR6U7lEaHI3"
+              data-response-field-name="_cf_turnstile"
+              data-theme="dark"
+              data-size="flexible"
+            ></div>
+            <button type="submit" class="btn btn--primary">Send Message</button>
+          </form>
+          <script
+            is:inline
+            src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+            async
+            defer
+            data-astro-rerun
+          ></script>
         </div>
         <article class="card contact-card">
           <h2>Follow & Listen</h2>
@@ -66,13 +83,45 @@ const description =
   .contact-grid {
     display: grid;
     grid-template-columns: 2fr 1fr;
-    gap: 22px;
+    column-gap: 64px;
+    row-gap: 32px;
     align-items: start;
   }
   .contact-form-col {
-    overflow: hidden;
-    background: #C8883A1A;
-    padding: 80px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .contact-form {
+    display: grid;
+    gap: 12px;
+  }
+  .contact-form input:not(.contact-honeypot),
+  .contact-form textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border: 1px solid var(--color-border-hi);
+    border-radius: 4px;
+    background: var(--color-surface);
+    color: var(--color-cream);
+    font: inherit;
+  }
+  .contact-form textarea { resize: vertical; }
+  .contact-form input:focus-visible,
+  .contact-form textarea:focus-visible {
+    outline: 2px solid var(--color-amber-light);
+    outline-offset: 2px;
+  }
+  .contact-honeypot {
+    position: absolute;
+    left: -9999px;
+  }
+  .contact-form .btn {
+    justify-self: start;
+    margin-top: 12px;
   }
   .contact-card { padding: 28px; }
   .contact-card h2 {
@@ -95,7 +144,6 @@ const description =
   }
   @media (max-width: 700px) {
     .contact-grid { grid-template-columns: 1fr; }
-    .contact-form-col { padding: 40px 20px; }
 
   }
 </style>

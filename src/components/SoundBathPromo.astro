@@ -1,22 +1,14 @@
 ---
-// Decorative waveform bars — heights give the impression of a live scope reading
-const bars = [10, 24, 44, 62, 80, 72, 52, 36, 18, 32, 58, 76, 88, 66, 42, 22, 14, 28, 52, 38];
-
-// Bowl notes with colours matching the actual app
-const bowls = [
-  { note: "C", color: "#b85530", size: 58 },
-  { note: "D", color: "#c87230", size: 54 },
-  { note: "E", color: "#c8a030", size: 50 },
-  { note: "F", color: "#5a8852", size: 46 },
-  { note: "G", color: "#4878a0", size: 42 },
-  { note: "A", color: "#6858a8", size: 38 },
-  { note: "B", color: "#a090c8", size: 34 },
-];
+interface Props {
+  compact?: boolean;
+  ctaLabel?: string;
+}
+const { compact = false, ctaLabel = "Enter the Sound Bath" } = Astro.props;
 
 const features = [
   {
     label: "Crystal Singing Bowls",
-    desc: "All seven notes — C through B — each with natural harmonic decay.",
+    desc: "All seven notes, C through B, each with natural harmonic decay.",
   },
   {
     label: "Drones & Ragas",
@@ -33,25 +25,31 @@ const features = [
 ];
 ---
 
-<section class="section sbp" id="sound-bath-promo">
-  <div class="sbp__orb sbp__orb--left" aria-hidden="true"></div>
-  <div class="sbp__orb sbp__orb--right" aria-hidden="true"></div>
+<section class:list={["section sbp", { "sbp--compact": compact }]} id="sound-bath-promo">
+  {!compact && (
+    <>
+      <div class="sbp__orb sbp__orb--left" aria-hidden="true"></div>
+      <div class="sbp__orb sbp__orb--right" aria-hidden="true"></div>
+    </>
+  )}
 
   <div class="container--wide">
     <div class="sbp__inner">
 
       <!-- ── Left: text ─────────────────────────────────────── -->
       <div class="sbp__text reveal">
-        <span class="eyebrow">Interactive Experience</span>
         <h2 class="sbp__headline">
+          <slot name="headline">
           Strike the bowls.<br />
           <em>Shape the silence.</em>
+          </slot>
         </h2>
-        <div class="divider"></div>
         <p class="sbp__body">
-          A living sound bath you control — strike resonant crystal bowls, layer
+          <slot name="body">
+          A living sound bath you control. Strike resonant crystal bowls, layer
           drone and tanpura, choose your bansuri raga, and blend everything in a
           real-time mixer. Record the whole session as a WAV to carry with you.
+          </slot>
         </p>
         <ul class="sbp__features" role="list">
           {
@@ -60,34 +58,28 @@ const features = [
                 <span class="sbp__feature-mark" aria-hidden="true">◎</span>
                 <div>
                   <strong class="sbp__feature-label">{f.label}</strong>
-                  <p class="sbp__feature-desc">{f.desc}</p>
+                  {!compact && <p class="sbp__feature-desc">{f.desc}</p>}
                 </div>
               </li>
             ))
           }
         </ul>
         <a href="/interactive-sound-bath" class="btn btn--primary sbp__cta">
-          Enter the Sound Bath
+          {ctaLabel}
         </a>
       </div>
 
-      <!-- ── Right: decorative visual ──────────────────────── -->
-      <div class="sbp__visual reveal reveal-delay-2" aria-hidden="true">
-
-        <!-- Animated scope strip -->
-        <div class="sbp__scope">
-          <div class="sbp__bars">
-            {
-              bars.map((peak, i) => (
-                <div
-                  class="sbp__bar"
-                  style={`--peak: ${peak}px; --delay: ${(i * 0.07).toFixed(2)}s`}
-                />
-              ))
-            }
-          </div>
-          <span class="sbp__scope-label">Live Waveform</span>
-        </div>
+      <!-- ── Right: tool screenshot ─────────────────────────── -->
+      <div class="sbp__visual reveal reveal-delay-2">
+        <img
+          class="sbp__screenshot"
+          src="/images/interactive-sound-bath-screenshot.avif"
+          alt="Interactive Sound Bath tool with instrument controls and an audio mixer"
+          width="2516"
+          height="1748"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
     </div>
   </div>
@@ -114,12 +106,12 @@ const features = [
   .sbp__orb--left {
     top: -10%;
     left: -15%;
-    background: radial-gradient(circle, rgba(200, 136, 58, 0.07) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(221, 30, 161, 0.34) 0%, transparent 70%);
   }
   .sbp__orb--right {
     bottom: -20%;
     right: -10%;
-    background: radial-gradient(circle, rgba(122, 144, 112, 0.1) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(51, 161, 181, 0.24) 0%, transparent 70%);
   }
 
   /* ── Two-column grid ─────────────────────────────────────── */
@@ -204,62 +196,68 @@ const features = [
     display: inline-flex;
   }
 
-  /* ── Right column: scope ─────────────────────────────────── */
+  /* ── Right column: tool preview ──────────────────────────── */
   .sbp__visual {
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-    align-items: center;
+    min-width: 0;
   }
 
-  .sbp__scope {
+  .sbp__screenshot {
+    display: block;
     width: 100%;
-    background: rgba(9, 8, 10, 0.6);
+    height: auto;
     border: 1px solid var(--color-border-hi);
     border-radius: 12px;
-    padding: 28px 24px 16px;
+    box-shadow: 0 24px 72px rgba(0, 0, 0, 0.45);
+  }
+
+  .sbp--compact {
+    background: transparent;
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    min-height: 550px;
+    padding: 40px 0;
+    border: 0;
+  }
+  .sbp--compact > .container--wide {
+    width: 100%;
+    padding: 0 40px;
+  }
+  .sbp--compact .sbp__inner {
+    gap: 40px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .sbp--compact .sbp__headline {
+    font-size: clamp(2.3rem, 3.5vw, 3.2rem);
+    margin-bottom: 20px;
+  }
+  .sbp--compact .sbp__body {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .sbp--compact .sbp__features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
+    margin-bottom: 28px;
   }
-
-  .sbp__bars {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    height: 96px;
-    gap: 3px;
+  .sbp--compact .sbp__feature {
+    gap: 8px;
   }
-
-  .sbp__bar {
-    flex: 1;
-    min-width: 3px;
-    max-width: 12px;
-    background: linear-gradient(to top, var(--color-amber), rgba(200, 136, 58, 0.3));
-    border-radius: 2px 2px 0 0;
-    animation: sbp-bar-pulse 1.4s ease-in-out infinite alternate;
-    animation-delay: var(--delay, 0s);
+  .sbp--compact .sbp__feature-label {
+    font-size: 0.75rem;
   }
-
-  @keyframes sbp-bar-pulse {
-    from {
-      height: 6px;
-      opacity: 0.25;
+  @media (max-width: 900px) {
+    .sbp--compact {
+      min-height: 0;
+      padding: 40px 0;
     }
-    to {
-      height: var(--peak, 40px);
-      opacity: 0.85;
+    .sbp--compact > .container--wide {
+      padding: 0 24px;
+    }
+    .sbp--compact .sbp__inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
     }
   }
-
-  .sbp__scope-label {
-    font-family: var(--font-sans);
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-amber);
-    opacity: 0.5;
-    text-align: right;
-  }
-
 </style>

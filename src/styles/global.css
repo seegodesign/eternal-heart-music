@@ -18,10 +18,10 @@
   --font-serif: "Cormorant Garamond", "Georgia", serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
 
-  --color-bg:          #191616;
-  --color-surface:     #120f0b;
-  --color-surface-2:   #1a1612;
-  --color-border:      rgba(200, 136, 58, 0.1);
+  --color-bg:          #050407;
+  --color-surface:     rgba(7, 5, 11, 0.68);
+  --color-surface-2:   #15101c;
+  --color-border:      rgba(223, 177, 233, 0.12);
   --color-border-hi:   rgba(200, 136, 58, 0.28);
 
   --color-amber:       #c8883a;
@@ -50,6 +50,8 @@ html {
 }
 
 body {
+  position: relative;
+  isolation: isolate;
   background-color: var(--color-bg);
   color: var(--color-cream);
   font-family: var(--font-sans);
@@ -58,6 +60,20 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+/* Diffuse light behind the page, softened by a black scrim. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(3, 2, 6, 0.28), rgba(3, 2, 6, 0.12) 45%, rgba(3, 2, 6, 0.48)),
+    radial-gradient(ellipse 65% 65% at 5% 28%, rgba(205, 24, 147, 0.34), transparent 75%),
+    radial-gradient(ellipse 60% 75% at 96% 68%, rgba(129, 45, 206, 0.28), transparent 76%),
+    radial-gradient(ellipse 45% 50% at 68% 5%, rgba(39, 143, 159, 0.13), transparent 75%);
 }
 
 ::selection {
@@ -108,17 +124,6 @@ body {
 }
 
 /* ─── Typography Utilities ──────────────────────────────────── */
-.eyebrow {
-  display: inline-block;
-  font-family: var(--font-sans);
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--color-amber);
-  margin-bottom: 20px;
-}
-
 .section-title {
   font-family: var(--font-serif);
   font-size: clamp(2.4rem, 5vw, 3.8rem);
@@ -137,13 +142,6 @@ body {
   line-height: 1.85;
   color: var(--color-cream-dim);
   max-width: 58ch;
-}
-
-.divider {
-  width: 44px;
-  height: 1px;
-  background: var(--color-amber);
-  margin: 24px 0;
 }
 
 /* ─── Buttons ───────────────────────────────────────────────── */

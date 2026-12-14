@@ -8,34 +8,29 @@
       <!-- Portrait -->
       <div class="about__visual reveal">
         <div class="about__portrait">
-          <img src="/images/cameron-gaut-eternal-heart.avif" alt="Cameron Gaut — Eternal Heart" />
-        </div>
-        <div class="about__portrait-caption">
-          <span class="eyebrow" style="margin-bottom:0">Kauaʻi, Hawaiʻi</span>
+          <img src="/images/cameron-gaut-eternal-heart.avif" alt="Cameron Gaut, Eternal Heart" />
         </div>
       </div>
 
       <!-- Story -->
       <div class="about__content reveal reveal-delay-2">
-        <span class="eyebrow">The Artist</span>
         <h2 class="section-title">
           Cameron Gaut<br /><em>Eternal Heart</em>
         </h2>
-        <div class="divider"></div>
 
         <div class="about__text">
           <p>
             I am a music producer and bansuri flute player living on the island
-            of Kauaʻi, Hawaiʻi — one of the most beautiful and inspiring places on Earth. The birds,
+            of Kauaʻi, Hawaiʻi, one of the most beautiful and inspiring places on Earth. The birds,
             the rain, the ocean, the wind through bamboo. Everything here teaches you how to listen.
           </p>
           <p>
             My music lives at the intersection of ambient sound, healing arts, and emotional
             storytelling. I record in the forest, in my bedroom studio at night, and at the
-            water's edge — wherever the moment asks to be captured.
+            water's edge, wherever the moment asks to be captured.
           </p>
           <p>
-            The bansuri — a bamboo flute from India — is at the heart of everything
+            The bansuri, a bamboo flute from India, is at the heart of everything
             I do. Its breath-like tone carries something ineffable: a quality that quiets the
             mind and opens something deeper. I've spent years learning to let sound move
             through me rather than performing it.
@@ -70,7 +65,7 @@
   /* ── Layout ──────────────────────────────────────────────── */
   .about {
     position: relative;
-    background: linear-gradient(to bottom, var(--color-bg), var(--color-surface) 50%, var(--color-bg));
+    background: linear-gradient(to bottom, rgba(3, 2, 6, 0.25), rgba(3, 2, 6, 0.58) 50%, transparent);
   }
   .about__inner {
     display: grid;
@@ -111,7 +106,7 @@
     width: 80%;
     height: 80%;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(185, 115, 42, 0.25) 0%, rgba(40, 56, 36, 0.15) 50%, transparent 70%);
+    background: radial-gradient(circle, rgba(216, 32, 160, 0.4) 0%, rgba(112, 49, 202, 0.24) 50%, transparent 70%);
     filter: blur(40px);
     animation: about-breathe 8s ease-in-out infinite;
   }
@@ -120,10 +115,6 @@
     50% { transform: scale(1.08); }
   }
 
-  .about__portrait-caption {
-    margin-top: 14px;
-    padding-left: 2px;
-  }
 
   /* ── Text content ─────────────────────────────────────────── */
   .about__text {

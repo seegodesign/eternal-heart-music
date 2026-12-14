@@ -125,6 +125,15 @@ const drones = [
   { note: "A", rate: 1.6818 },
   { note: "B", rate: 1.8877 },
 ];
+
+const noteOptions = [
+  ...drones.map((note) => ({ ...note, mode: "natural" })),
+  ...[1, 3, 6, 8, 10].map((semitone, index) => ({
+    note: ["C#", "D#", "F#", "G#", "A#"][index],
+    rate: 2 ** (semitone / 12),
+    mode: "sharp",
+  })),
+];
 ---
 
 <Layout
@@ -234,6 +243,11 @@ const drones = [
           </button>
         </nav>
 
+        <div class="sb-note-modes" role="group" aria-label="Drone and flute notes">
+          <button type="button" data-note-mode-select="natural" aria-pressed="true">Natural</button>
+          <button type="button" data-note-mode-select="sharp" aria-pressed="false">Sharp</button>
+        </div>
+
         <!-- Drone panel (visible by default) -->
         <div
           class="sb-panel"
@@ -247,13 +261,15 @@ const drones = [
               <span class="sb-drone-label">Synth</span>
               <div class="sb-drone-grid">
                 {
-                  drones.map((d) => (
+                  noteOptions.map((d) => (
                     <button
                       class="sb-drone-note"
                       type="button"
                       data-src="/audio/soundbath/drone-c.mp3"
                       data-rate={d.rate}
                       data-note={d.note}
+                      data-note-mode={d.mode}
+                      hidden={d.mode === "sharp"}
                       aria-pressed="false"
                       aria-label={`Toggle ${d.note} synth drone`}
                     >
@@ -277,13 +293,15 @@ const drones = [
               <!-- Pa row (default visible) -->
               <div class="sb-drone-grid" id="tanpura-pa-row">
                 {
-                  drones.map((d) => (
+                  noteOptions.map((d) => (
                     <button
                       class="sb-drone-note sb-drone-note--tanpura"
                       type="button"
                       data-src="/audio/soundbath/tanpura-c.mp3"
                       data-rate={d.rate}
                       data-note={d.note}
+                      data-note-mode={d.mode}
+                      hidden={d.mode === "sharp"}
                       aria-pressed="false"
                       aria-label={`Toggle ${d.note} tanpura (Sa–Pa)`}
                     >
@@ -295,13 +313,15 @@ const drones = [
               <!-- Ma row (hidden until toggled) -->
               <div class="sb-drone-grid" id="tanpura-ma-row" hidden>
                 {
-                  drones.map((d) => (
+                  noteOptions.map((d) => (
                     <button
                       class="sb-drone-note sb-drone-note--tanpura-ma"
                       type="button"
                       data-src="/audio/soundbath/tanpura-ma-c.mp3"
                       data-rate={d.rate}
                       data-note={d.note}
+                      data-note-mode={d.mode}
+                      hidden={d.mode === "sharp"}
                       aria-pressed="false"
                       aria-label={`Toggle ${d.note} tanpura (Sa–Ma)`}
                     >
@@ -391,12 +411,14 @@ const drones = [
               <span class="sb-flute-key-label">Key</span>
               <div class="sb-flute-keys">
                 {
-                  drones.map((d) => (
+                  noteOptions.map((d) => (
                     <button
                       class:list={["sb-flute-key", { active: d.note === "C" }]}
                       type="button"
                       data-rate={d.rate}
                       data-note={d.note}
+                      data-note-mode={d.mode}
+                      hidden={d.mode === "sharp"}
                       aria-pressed={d.note === "C" ? "true" : "false"}
                       aria-label={`Flute key ${d.note}`}
                     >
@@ -904,6 +926,40 @@ const drones = [
     50% { opacity: 0.15; }
   }
 
+  .sb-note-modes {
+    display: flex;
+    align-self: center;
+    flex-shrink: 0;
+    gap: 4px;
+    padding: 4px;
+    margin: 16px 0 0;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: rgba(3, 2, 6, 0.65);
+  }
+  .sb-note-modes button {
+    padding: 7px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-cream-dim);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .sb-note-modes button[aria-pressed="true"] {
+    background: var(--color-amber);
+    color: var(--color-bg);
+  }
+  .sb-note-modes button:focus-visible {
+    outline: 2px solid var(--color-cream);
+    outline-offset: 3px;
+  }
+  [data-note-mode][hidden],
+  .sb-drone-grid[hidden] {
+    display: none !important;
+  }
+
   /* ── Panels ──────────────────────────────────────────────── */
   .sb-panel {
     flex: 1 1 0;
@@ -1179,6 +1235,11 @@ const drones = [
     gap: 10px;
     justify-content: center;
     flex-wrap: wrap;
+  }
+  @media (width < 400px) {
+    .sb-drone-grid {
+      width: 240px;
+    }
   }
   .sb-drone-note {
     display: flex;
@@ -2596,6 +2657,33 @@ const drones = [
           }
         });
       });
+
+    // Share note spelling across drones and flute without changing the bowls.
+    document.querySelectorAll<HTMLButtonElement>("[data-note-mode-select]").forEach((toggle) => {
+      toggle.addEventListener("click", () => {
+        if (toggle.getAttribute("aria-pressed") === "true") return;
+        const mode = toggle.dataset.noteModeSelect;
+        const activeNotes = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-note-mode].active"));
+        document.querySelectorAll<HTMLButtonElement>("[data-note-mode-select]").forEach((button) => {
+          button.setAttribute("aria-pressed", String(button === toggle));
+        });
+        document.querySelectorAll<HTMLButtonElement>("[data-note-mode]").forEach((button) => {
+          button.hidden = button.dataset.noteMode !== mode;
+        });
+        // Reuse the instrument handlers to repitch playing layers and update selection.
+        activeNotes.forEach((active) => {
+          const grid = active.parentElement;
+          const options = Array.from(grid?.querySelectorAll<HTMLButtonElement>("[data-note-mode]") ?? [])
+            .filter((button) => button.dataset.noteMode === mode);
+          const activeRate = Number(active.dataset.rate);
+          const closest = options.sort((a, b) =>
+            Math.abs(Math.log2(Number(a.dataset.rate) / activeRate)) -
+            Math.abs(Math.log2(Number(b.dataset.rate) / activeRate))
+          )[0];
+          closest?.click();
+        });
+      });
+    });
 
     // Bansuri loop toggles — each button independently controls its own loop
     document.querySelectorAll<HTMLButtonElement>(".bl-btn").forEach((btn) => {

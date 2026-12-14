@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import SoundBathPromo from '../components/SoundBathPromo.astro';
 
 const title = 'Music Therapy Services | Eternal Heart';
 const description =
@@ -22,9 +23,7 @@ const offerings = [
   <main class="page-main">
     <section class="section section--sm page-hero">
       <div class="container">
-        <span class="eyebrow">Music Therapy</span>
         <h1 class="section-title">Therapeutic sound for <em>regulation and renewal</em>.</h1>
-        <div class="divider"></div>
         <p class="section-body">
           Sessions are designed to calm the nervous system, support emotional integration,
           and create a space for rest and reflection.
@@ -59,14 +58,28 @@ const offerings = [
         </article>
       </div>
     </section>
+    <div class="container page-promo">
+      <SoundBathPromo compact ctaLabel="Explore the Sound Bath">
+        <Fragment slot="headline">
+          Start with sound.<br />
+          <em>At your own pace.</em>
+        </Fragment>
+        <Fragment slot="body">
+          Not ready to reach out for therapeutic sound? Explore the interactive
+          sound bath on your own. Play crystal bowls, layer gentle drones and
+          flute, and create a moment to pause and listen, whenever you feel ready.
+        </Fragment>
+      </SoundBathPromo>
+    </div>
   </main>
   <Footer />
 </Layout>
 
 <style>
   .page-main { padding-top: 90px; }
-  .page-hero { padding-bottom: 44px; }
+  .page-hero { padding-bottom: 0; }
   .page-section { padding-top: 40px; }
+  .page-promo { padding-bottom: 80px; }
   .page-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -77,6 +90,7 @@ const offerings = [
     margin-bottom: 12px;
     font-family: var(--font-serif);
     font-weight: 500;
+    font-size: 2rem;
   }
   .page-card p,
   .page-card li {

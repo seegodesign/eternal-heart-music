@@ -12,7 +12,7 @@ interface Props {
 }
 
 const {
-  title = 'Eternal Heart — Music for the Heart, Nervous System & Soul',
+  title = 'Eternal Heart: Music for the Heart, Nervous System & Soul',
   description = "Cameron Gaut creates ambient music, bansuri flute meditations, music therapy journeys, and immersive sonic experiences from the spirit of Kauaʻi.",
   image = '/og-image.jpg',
 } = Astro.props;
@@ -48,7 +48,7 @@ const audioTracks = allAudioFiles.includes(preferred)
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content={`${title} — Eternal Heart`} />
+    <meta property="og:image:alt" content={`${title} | Eternal Heart`} />
     <meta property="og:type" content="website" />
 
     <!-- Twitter -->
@@ -56,7 +56,7 @@ const audioTracks = allAudioFiles.includes(preferred)
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content={`${title} — Eternal Heart`} />
+    <meta name="twitter:image:alt" content={`${title} | Eternal Heart`} />
 
     <link rel="icon" type="image/svg+xml" href="/logomark.svg" />
     <meta name="generator" content={Astro.generator} />

@@ -61,7 +61,6 @@ const relatedPosts = (await getCollection('journal'))
         <a href="/journal" class="article-back">← Back to Journal</a>
         <p class="article-meta">{post.data.category} · {formattedDate} · {post.data.readTime ?? '5 min read'}</p>
         <h1 class="section-title">{post.data.title}</h1>
-        <div class="divider"></div>
         <p class="section-body">{post.data.excerpt}</p>
         <img
           src={post.data.coverImage}
