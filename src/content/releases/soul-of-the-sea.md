@@ -1,6 +1,7 @@
 ---
 title: "Soul of the Sea"
 year: 2024
+releaseDate: "2024-01-22"
 type: "Single"
 description: "An ocean-inspired lullaby reminiscent of lemuria featuring etereal vocals, ocean sounds and siren song."
 hue: "sage"

@@ -1,6 +1,7 @@
 ---
 title: "First Light"
-year: 2026
+year: 2024
+releaseDate: "2024-12-21"
 type: "Single"
 description: "A collaborative ambient piece with Allumah, blending ethereal textures and heartfelt melodies."
 hue: "sage"

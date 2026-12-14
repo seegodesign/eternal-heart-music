@@ -1,6 +1,7 @@
 ---
 title: "Awaken"
-year: 2026
+year: 2024
+releaseDate: "2024-04-01"
 type: "Single"
 description: "A gentle yet uplifting track designed to inspire clarity and presence."
 hue: "amber"

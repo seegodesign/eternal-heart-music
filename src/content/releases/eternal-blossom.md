@@ -1,6 +1,7 @@
 ---
 title: "Eternal Blossom"
-year: 2026
+year: 2023
+releaseDate: "2023-11-08"
 type: "Single"
 description: "A delicate and uplifting track that celebrates the beauty of eternal growth and renewal."
 hue: "amber"

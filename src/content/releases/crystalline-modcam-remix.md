@@ -1,6 +1,7 @@
 ---
 title: "Crystalline - Modcam Remix"
-year: 2026
+year: 2023
+releaseDate: "2023-12-13"
 type: "Single"
 description: "A reimagined version of 'Crystalline' with a modern electronic twist."
 hue: "ocean"

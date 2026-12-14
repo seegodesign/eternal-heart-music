@@ -1,6 +1,7 @@
 ---
 title: "A Star is Born"
-year: 2026
+year: 2023
+releaseDate: "2023-09-20"
 type: "Single"
 description: "A celestial ambient piece inspired by the birth of new light in the cosmos."
 hue: "sage"

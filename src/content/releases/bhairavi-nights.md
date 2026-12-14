@@ -1,6 +1,7 @@
 ---
 title: "Bhairavi Nights"
-year: 2026
+year: 2024
+releaseDate: "2024-01-01"
 type: "Single"
 description: "A meditative track inspired by the Bhairavi raga, blending traditional Indian elements with modern ambient textures."
 hue: "amber"

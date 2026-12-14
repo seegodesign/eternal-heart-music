@@ -1,6 +1,7 @@
 ---
 title: "Contemplation"
-year: 2026
+year: 2023
+releaseDate: "2023-08-22"
 type: "Single"
 description: "A reflective piece designed to accompany moments of deep thought and introspection."
 hue: "sage"

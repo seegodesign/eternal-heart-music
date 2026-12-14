@@ -1,6 +1,7 @@
 ---
 title: "Crystalline"
-year: 2026
+year: 2023
+releaseDate: "2023-11-22"
 type: "Single"
 description: "A shimmering ambient track that captures the beauty of crystalline structures in sound."
 hue: "ocean"

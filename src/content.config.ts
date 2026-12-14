@@ -19,6 +19,7 @@ const releases = defineCollection({
   schema: z.object({
     title: z.string(),
     year: z.string().or(z.number()),
+    releaseDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
     type: z.string(),
     description: z.string(),
     hue: z.enum(['amber', 'sage', 'ocean']),

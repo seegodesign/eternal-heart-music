@@ -1,6 +1,7 @@
 ---
 title: "Light the Way"
-year: 2026
+year: 2024
+releaseDate: "2024-03-20"
 type: "Single"
 description: "A luminous ambient track that evokes hope and renewal."
 hue: "amber"

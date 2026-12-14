@@ -1,6 +1,7 @@
 ---
 title: "Inner Knowing"
-year: 2026
+year: 2024
+releaseDate: "2024-11-06"
 type: "Single"
 description: "A meditative journey inward, guided by soft melodic phrasing and spacious soundscapes."
 hue: "ocean"

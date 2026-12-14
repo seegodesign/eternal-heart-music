@@ -1,6 +1,7 @@
 ---
 title: "Inner Worlds"
-year: 2026
+year: 2023
+releaseDate: "2023-09-06"
 type: "Single"
 description: "An introspective ambient journey exploring the landscapes within."
 hue: "ocean"

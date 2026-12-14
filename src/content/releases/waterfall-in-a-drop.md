@@ -1,6 +1,7 @@
 ---
 title: "Waterfall in a Drop"
-year: 2026
+year: 2023
+releaseDate: "2023-07-12"
 type: "Single"
 description: "A serene and intricate ambient piece that captures the essence of vastness within simplicity."
 hue: "ocean"

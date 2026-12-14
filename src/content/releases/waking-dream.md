@@ -1,6 +1,7 @@
 ---
 title: "Waking Dream"
-year: 2026
+year: 2024
+releaseDate: "2024-04-15"
 type: "Single"
 description: "A dreamy ambient piece that blurs the line between waking and dreaming states."
 hue: "sage"

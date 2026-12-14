@@ -1,6 +1,7 @@
 ---
 title: "Desert Meditations"
-year: 2026
+year: 2024
+releaseDate: "2024-11-06"
 type: "Single"
 description: "A reflective ambient track inspired by the stillness and vastness of desert landscapes."
 hue: "amber"
