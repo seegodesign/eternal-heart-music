@@ -135,10 +135,25 @@ const audioTracks = allAudioFiles.includes(preferred)
       function initNav() {
         const nav = document.getElementById('site-nav');
         if (!nav) return;
+        const controller = new AbortController();
         const onScroll = () => {
-          nav.classList.toggle('nav--scrolled', window.scrollY > 64);
+          // The mobile sound bath can scroll the body independently of the
+          // viewport. Cover content as soon as it starts passing under the nav.
+          const scrollTop = Math.max(
+            window.scrollY,
+            document.documentElement.scrollTop,
+            document.body.scrollTop,
+          );
+          const threshold = window.matchMedia('(max-width: 860px)').matches ? 0 : 64;
+          nav.classList.toggle('nav--scrolled', scrollTop > threshold);
         };
-        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('scroll', onScroll, {
+          passive: true,
+          capture: true,
+          signal: controller.signal,
+        });
+        window.addEventListener('resize', onScroll, { signal: controller.signal });
+        document.addEventListener('astro:before-swap', () => controller.abort(), { once: true });
         onScroll();
       }
 

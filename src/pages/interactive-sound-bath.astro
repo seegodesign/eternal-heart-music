@@ -1785,6 +1785,11 @@ const noteOptions = [
     }
     .sb-flute-keys {
       flex-wrap: wrap;
+      width: 100%;
+      max-width: 216px; /* Four 48px keys plus three 8px gaps. */
+    }
+    .sb-flute-key {
+      flex: 0 0 48px;
     }
     /* Mixer: slide-up overlay on mobile */
     .sb-console-mixer {
@@ -1840,6 +1845,10 @@ const noteOptions = [
       pointer-events: auto;
     }
     .sb-panel {
+      /* Let tall panels grow instead of centering overflowing content
+         upward into the Natural / Sharp selector. */
+      flex: 0 0 auto;
+      justify-content: flex-start;
       padding: 24px 16px;
       min-height: 240px;
     }
@@ -1944,7 +1953,31 @@ const noteOptions = [
   let recStartTime = 0;
 
   function getCtx(): AudioContext {
+    // Supply dedicated lock-screen artwork instead of the browser's icon fallback.
+    if ("mediaSession" in navigator && typeof MediaMetadata !== "undefined") {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: "Interactive Sound Bath",
+        artist: "Eternal Heart",
+        artwork: [{
+          src: new URL("/images/sound-bath-cover-dark.jpg", window.location.origin).href,
+          sizes: "1024x1024",
+          type: "image/jpeg",
+        }],
+      });
+    }
     if (!audioCtx) {
+      // Safari uses this category to allow Web Audio while the screen is locked.
+      // Other browsers can continue using their default audio session behavior.
+      const session = (navigator as Navigator & {
+        audioSession?: { type: string };
+      }).audioSession;
+      if (session) {
+        try {
+          session.type = "playback";
+        } catch {
+          // An unsupported session category must not prevent playback.
+        }
+      }
       audioCtx = new (
         window.AudioContext || (window as any).webkitAudioContext
       )();
@@ -2155,19 +2188,41 @@ const noteOptions = [
     }
   }
 
-  // ── Gapless loop via lookahead crossfade scheduler ───────────
-  // src.loop = true makes a hard cut at the loop boundary; any waveform
-  // discontinuity (even with a WAV) causes a click. Instead we schedule
-  // overlapping BufferSourceNodes with a short crossfade at each boundary.
-  // setInterval is only for lookahead re-scheduling — all timing is on the
-  // Web Audio clock, so JS-timer jitter (~50 ms) never touches the audio.
+  // ── Gapless loops that survive background JavaScript suspension ──
+  // Bake the tail/head crossfade into a buffer once, then let the audio
+  // engine loop it indefinitely without relying on background JS timers.
   const DRONE_GAIN = 0.8;
   const FADE_DUR = 4.0; // 4 s fade-out baked into the end of every recording
   const XFADE_DUR = 0.06; // 60 ms — synth drone / bansuri / chimes
   const TANPURA_XFADE = 2.0; // 2 s — long breathable crossfade for tanpura
   const NATURE_XFADE = 3.0; // 3 s — ambient nature loops
-  const LOOKAHEAD = 3.0; // schedule this many seconds ahead of audio clock
-  const SCHED_MS = 400; // how often to top up the schedule (ms)
+
+  function createSeamlessLoop(
+    ctx: AudioContext,
+    buf: AudioBuffer,
+    rate: number,
+    xfade: number,
+  ): AudioBuffer {
+    const fadeFrames = Math.min(
+      Math.max(1, Math.round(xfade * rate * buf.sampleRate)),
+      Math.floor(buf.length / 2),
+    );
+    if (fadeFrames < 2) return buf;
+    const loopFrames = buf.length - fadeFrames;
+    const loop = ctx.createBuffer(buf.numberOfChannels, loopFrames, buf.sampleRate);
+    for (let channel = 0; channel < buf.numberOfChannels; channel++) {
+      const input = buf.getChannelData(channel);
+      const output = loop.getChannelData(channel);
+      // Start in the overlap, continue through the middle, then wrap back
+      // into the tail. Both ends meet at adjacent samples of the original.
+      for (let frame = 0; frame < fadeFrames; frame++) {
+        const mix = frame / (fadeFrames - 1);
+        output[frame] = input[loopFrames + frame] * (1 - mix) + input[frame] * mix;
+      }
+      output.set(input.subarray(fadeFrames, loopFrames), fadeFrames);
+    }
+    return loop;
+  }
 
   function startDroneLoop(
     buf: AudioBuffer,
@@ -2176,62 +2231,34 @@ const noteOptions = [
     xfade = XFADE_DUR,
   ): { stop: (fadeDur?: number) => void } {
     const ctx = getCtx();
-    const loopDur = buf.duration / rate; // real-time length at this playback rate
+    const src = ctx.createBufferSource();
+    src.buffer = createSeamlessLoop(ctx, buf, rate, xfade);
+    src.playbackRate.value = rate;
+    src.loop = true;
 
     // Master: overall fade-in / fade-out envelope
     const master = ctx.createGain();
     master.gain.setValueAtTime(0, ctx.currentTime);
     master.gain.linearRampToValueAtTime(DRONE_GAIN, ctx.currentTime + 2);
     master.connect(destination);
+    src.connect(master);
+    src.start();
+    src.onended = () => {
+      src.disconnect();
+      master.disconnect();
+    };
 
     let stopped = false;
-    let nextT = ctx.currentTime;
-    const srcs: AudioBufferSourceNode[] = [];
-
-    function fill(horizon: number): void {
-      while (nextT < horizon) {
-        const t = nextT;
-        const src = ctx.createBufferSource();
-        src.buffer = buf;
-        src.playbackRate.value = rate;
-
-        // Per-instance crossfade gain: ramp in, sustain, ramp out
-        const g = ctx.createGain();
-        g.gain.setValueAtTime(0, t);
-        g.gain.linearRampToValueAtTime(1, t + xfade);
-        g.gain.setValueAtTime(1, t + loopDur - xfade);
-        g.gain.linearRampToValueAtTime(0, t + loopDur);
-
-        src.connect(g);
-        g.connect(master);
-        src.start(t);
-        src.stop(t + loopDur + 0.01); // slight tail so gain fully reaches 0
-        srcs.push(src);
-
-        // Next instance starts xfade before this one ends — they overlap
-        nextT += loopDur - xfade;
-      }
-    }
-
-    fill(ctx.currentTime + LOOKAHEAD);
-    const ticker = setInterval(() => {
-      if (stopped) return clearInterval(ticker);
-      fill(ctx.currentTime + LOOKAHEAD);
-    }, SCHED_MS);
 
     return {
       stop(fadeDur = 1.5) {
+        if (stopped) return;
         stopped = true;
-        clearInterval(ticker);
         const now = ctx.currentTime;
         master.gain.cancelScheduledValues(now);
         master.gain.setValueAtTime(master.gain.value || DRONE_GAIN, now);
         master.gain.linearRampToValueAtTime(0, now + fadeDur);
-        srcs.forEach((s) => {
-          try {
-            s.stop(now + fadeDur + 0.1);
-          } catch {}
-        });
+        src.stop(now + fadeDur + 0.1);
       },
     };
   }
