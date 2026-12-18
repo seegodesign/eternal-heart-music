@@ -62,6 +62,8 @@ const description =
           ></script>
         </div>
         <article class="card contact-card">
+          <h2>Email</h2>
+          <p class="contact-email"><a id="direct-email" href="#contact-name">Use the contact form</a></p>
           <h2>Follow & Listen</h2>
           <ul>
             <li><a href="https://open.spotify.com/artist/5hJwEvmHfjZ48gTq6BAt3x" target="_blank" rel="noopener noreferrer">Spotify</a></li>
@@ -137,6 +139,7 @@ const description =
     line-height: 1.8;
   }
   .contact-card a { color: var(--color-amber-light); text-decoration: none; }
+  .contact-email { margin-bottom: 24px; overflow-wrap: anywhere; }
   .contact-card ul { margin: 0; padding-left: 18px; }
   .contact-card .btn {
     margin-top: 12px;
@@ -147,3 +150,13 @@ const description =
 
   }
 </style>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const link = document.querySelector<HTMLAnchorElement>('#direct-email');
+    if (!link) return;
+    const address = ['eternalheartproductions', 'gmail.com'].join('@');
+    link.textContent = address;
+    link.href = `mailto:${address}`;
+  });
+</script>
