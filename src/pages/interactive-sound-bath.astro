@@ -697,12 +697,26 @@ const noteOptions = [
     </div><!-- /.sb-console-body -->
     <div class="mix-backdrop" id="mix-backdrop" aria-hidden="true"></div>
 
+    <div class="sb-invitation">
+      <span>Bring the sound bath into your space.</span>
+      <a href="/contact">Inquire about a live sound bath <span aria-hidden="true">↗</span></a>
+      <a href="https://buy.stripe.com/8x24goawf9Yzd4jbYB5os01" target="_blank" rel="noopener noreferrer">Support this sound bath <span aria-hidden="true">↗</span></a>
+    </div>
+
     <!-- Scope strip (full width, always visible) -->
     <div class="sb-scope-strip">
       <canvas id="scope-canvas" class="scope-canvas" aria-hidden="true"
       ></canvas>
     </div>
   </main>
+  <dialog class="sb-support-dialog" id="sb-support-dialog" aria-labelledby="sb-support-title" aria-describedby="sb-support-description">
+    <h2 id="sb-support-title">Thank you for creating with me.</h2>
+    <p id="sb-support-description">If you enjoyed your sound bath, your support helps keep this experience available and makes new sounds possible.</p>
+    <div class="sb-support-dialog__actions">
+      <a class="btn btn--primary" href="https://buy.stripe.com/8x24goawf9Yzd4jbYB5os01" target="_blank" rel="noopener noreferrer">Support the sound bath</a>
+      <form method="dialog"><button type="submit" class="sb-support-dialog__dismiss">Maybe later</button></form>
+    </div>
+  </dialog>
 </Layout>
 
 <style>
@@ -726,6 +740,43 @@ const noteOptions = [
     background: var(--color-bg);
     overflow: hidden;
   }
+
+  .sb-invitation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 12px;
+    padding: 10px 20px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-cream-dim);
+    font-size: 0.8rem;
+    text-align: center;
+  }
+  .sb-invitation a {
+    color: var(--color-amber-light);
+    text-underline-offset: 3px;
+  }
+  .sb-invitation a:focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+  }
+  .sb-support-dialog {
+    width: min(90vw, 440px);
+    max-height: 90dvh;
+    overflow: auto;
+    margin: auto;
+    padding: 36px;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    color: var(--color-cream);
+    text-align: center;
+  }
+  .sb-support-dialog::backdrop { background: rgb(0 0 0 / 75%); }
+  .sb-support-dialog h2 { font-family: var(--font-serif); font-size: 1.8rem; font-weight: 500; }
+  .sb-support-dialog p { margin: 16px 0 24px; color: var(--color-cream-dim); line-height: 1.6; }
+  .sb-support-dialog__actions { display: grid; justify-items: center; gap: 16px; }
+  .sb-support-dialog__dismiss { border: 0; background: transparent; color: var(--color-cream-dim); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .sb-support-dialog__dismiss:focus-visible { outline: 2px solid var(--color-amber); outline-offset: 3px; }
 
   /* Scope strip */
   .sb-scope-strip {
@@ -2459,7 +2510,8 @@ const noteOptions = [
       try { fadeGain?.disconnect(); } catch {}
       try { proc?.disconnect(); } catch {}
 
-      if (recSamples.length > 0) {
+      const hasRecording = recSamples.length > 0;
+      if (hasRecording) {
         const blob = encodeWav(recSamples, recSampleRate);
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -2475,6 +2527,9 @@ const noteOptions = [
       btn.disabled = false;
       btn.setAttribute("aria-label", "Start recording");
       textEl.textContent = "Rec";
+      if (hasRecording) {
+        document.querySelector<HTMLDialogElement>("#sb-support-dialog")?.showModal();
+      }
     }, (FADE_DUR + 0.3) * 1000);
   }
 

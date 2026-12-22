@@ -23,9 +23,9 @@ const releases = defineCollection({
     type: z.string(),
     description: z.string(),
     hue: z.enum(['amber', 'sage', 'ocean']),
-    artwork: z.string(),
+    artwork: z.string().optional(),
     bandcamp: z.string().url(),
-    spotify: z.string().url(),
+    spotify: z.string().url().optional(),
     showOnHomepage: z.boolean().default(false),
   }),
 });

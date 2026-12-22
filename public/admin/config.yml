@@ -74,9 +74,9 @@ collections:
         name: hue
         widget: select
         options: [amber, sage, ocean]
-      - { label: Artwork, name: artwork, widget: image }
+      - { label: Artwork, name: artwork, widget: image, required: false }
       - { label: Bandcamp URL, name: bandcamp, widget: string }
-      - { label: Spotify URL, name: spotify, widget: string }
+      - { label: Spotify URL, name: spotify, widget: string, required: false }
       - { label: Show on Homepage, name: showOnHomepage, widget: boolean, default: false }
 
   - name: events
